@@ -27,6 +27,22 @@ export type CouncilSessionDef = {
  * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026377/1028160.html
  */
 export const SESSIONS: Record<string, CouncilSessionDef> = {
+  /**
+   * 出典: 令和8年第4回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028726.html
+   */
+  "r8-4-teireikai": {
+    name: "令和8年第4回定例会",
+    slug: "r8-4-teireikai",
+    startDate: "2026-11-30",
+    endDate: "2026-12-18",
+    eraYearLabel: "令和8年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028765.html",
+    isCurrent: true,
+  },
   "r8-3-teireikai": {
     name: "令和8年第3回定例会",
     slug: "r8-3-teireikai",
@@ -37,7 +53,7 @@ export const SESSIONS: Record<string, CouncilSessionDef> = {
       "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026377/1028161.html",
     petitionListUrl:
       "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026377/1028162.html",
-    isCurrent: true,
+    isCurrent: false,
   },
   /**
    * 出典: 令和8年第1回臨時会日程表（会期は7月21日の1日）
