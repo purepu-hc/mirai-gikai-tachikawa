@@ -111,7 +111,7 @@ SELECT id, 'hard', '令和8年度立川市下水道事業会計補正予算(第2
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第118号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第119号', 'bill', '立川市滝ノ上会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第119号', 'bill', '立川市滝ノ上会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市滝ノ上会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -121,7 +121,7 @@ SELECT id, 'normal', '立川市滝ノ上会館指定管理者の指定につい�
 - 会期：令和8年第4回定例会
 - 番号：議案第119号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第119号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -133,12 +133,12 @@ SELECT id, 'hard', '立川市滝ノ上会館指定管理者の指定について
 - 会期：令和8年第4回定例会
 - 番号：議案第119号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第119号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第120号', 'bill', '立川市こんぴら橋会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第120号', 'bill', '立川市こんぴら橋会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市こんぴら橋会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -148,7 +148,7 @@ SELECT id, 'normal', '立川市こんぴら橋会館指定管理者の指定に�
 - 会期：令和8年第4回定例会
 - 番号：議案第120号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第120号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -160,12 +160,12 @@ SELECT id, 'hard', '立川市こんぴら橋会館指定管理者の指定につ
 - 会期：令和8年第4回定例会
 - 番号：議案第120号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第120号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第121号', 'bill', '立川市高松会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第121号', 'bill', '立川市高松会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市高松会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -175,7 +175,7 @@ SELECT id, 'normal', '立川市高松会館指定管理者の指定について'
 - 会期：令和8年第4回定例会
 - 番号：議案第121号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第121号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -187,12 +187,12 @@ SELECT id, 'hard', '立川市高松会館指定管理者の指定について', 
 - 会期：令和8年第4回定例会
 - 番号：議案第121号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第121号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第122号', 'bill', '立川市若葉会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第122号', 'bill', '立川市若葉会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市若葉会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -202,7 +202,7 @@ SELECT id, 'normal', '立川市若葉会館指定管理者の指定について'
 - 会期：令和8年第4回定例会
 - 番号：議案第122号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第122号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -214,12 +214,12 @@ SELECT id, 'hard', '立川市若葉会館指定管理者の指定について', 
 - 会期：令和8年第4回定例会
 - 番号：議案第122号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第122号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第123号', 'bill', '立川市こぶし会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第123号', 'bill', '立川市こぶし会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市こぶし会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -229,7 +229,7 @@ SELECT id, 'normal', '立川市こぶし会館指定管理者の指定につい�
 - 会期：令和8年第4回定例会
 - 番号：議案第123号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第123号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -241,12 +241,12 @@ SELECT id, 'hard', '立川市こぶし会館指定管理者の指定について
 - 会期：令和8年第4回定例会
 - 番号：議案第123号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第123号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第124号', 'bill', '立川市羽衣中央会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第124号', 'bill', '立川市羽衣中央会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市羽衣中央会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -256,7 +256,7 @@ SELECT id, 'normal', '立川市羽衣中央会館指定管理者の指定につ�
 - 会期：令和8年第4回定例会
 - 番号：議案第124号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第124号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -268,12 +268,12 @@ SELECT id, 'hard', '立川市羽衣中央会館指定管理者の指定につい
 - 会期：令和8年第4回定例会
 - 番号：議案第124号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第124号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第125号', 'bill', '立川市天王橋会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第125号', 'bill', '立川市天王橋会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市天王橋会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -283,7 +283,7 @@ SELECT id, 'normal', '立川市天王橋会館指定管理者の指定につい�
 - 会期：令和8年第4回定例会
 - 番号：議案第125号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第125号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -295,12 +295,12 @@ SELECT id, 'hard', '立川市天王橋会館指定管理者の指定について
 - 会期：令和8年第4回定例会
 - 番号：議案第125号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第125号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第126号', 'bill', '立川市柴崎会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第126号', 'bill', '立川市柴崎会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市柴崎会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -310,7 +310,7 @@ SELECT id, 'normal', '立川市柴崎会館指定管理者の指定について'
 - 会期：令和8年第4回定例会
 - 番号：議案第126号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第126号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -322,12 +322,12 @@ SELECT id, 'hard', '立川市柴崎会館指定管理者の指定について', 
 - 会期：令和8年第4回定例会
 - 番号：議案第126号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第126号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第127号', 'bill', '立川市さかえ会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第127号', 'bill', '立川市さかえ会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市さかえ会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -337,7 +337,7 @@ SELECT id, 'normal', '立川市さかえ会館指定管理者の指定につい�
 - 会期：令和8年第4回定例会
 - 番号：議案第127号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第127号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -349,12 +349,12 @@ SELECT id, 'hard', '立川市さかえ会館指定管理者の指定について
 - 会期：令和8年第4回定例会
 - 番号：議案第127号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第127号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第128号', 'bill', '立川市西砂会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第128号', 'bill', '立川市西砂会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市西砂会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -364,7 +364,7 @@ SELECT id, 'normal', '立川市西砂会館指定管理者の指定について'
 - 会期：令和8年第4回定例会
 - 番号：議案第128号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第128号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -376,12 +376,12 @@ SELECT id, 'hard', '立川市西砂会館指定管理者の指定について', 
 - 会期：令和8年第4回定例会
 - 番号：議案第128号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第128号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第129号', 'bill', '立川市上砂会館指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第129号', 'bill', '立川市上砂会館指定管理者の指定について', 'in_committee', '文教委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf', (SELECT id FROM committees WHERE name = '文教委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市上砂会館指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -391,7 +391,7 @@ SELECT id, 'normal', '立川市上砂会館指定管理者の指定について'
 - 会期：令和8年第4回定例会
 - 番号：議案第129号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第129号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -403,12 +403,12 @@ SELECT id, 'hard', '立川市上砂会館指定管理者の指定について', 
 - 会期：令和8年第4回定例会
 - 番号：議案第129号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：文教委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian119.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第129号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第130号', 'bill', '立川市総合福祉センター指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian130.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第130号', 'bill', '立川市総合福祉センター指定管理者の指定について', 'in_committee', '厚生委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian130.pdf', (SELECT id FROM committees WHERE name = '厚生委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市総合福祉センター指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -418,7 +418,7 @@ SELECT id, 'normal', '立川市総合福祉センター指定管理者の指定�
 - 会期：令和8年第4回定例会
 - 番号：議案第130号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian130.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第130号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -430,12 +430,12 @@ SELECT id, 'hard', '立川市総合福祉センター指定管理者の指定に
 - 会期：令和8年第4回定例会
 - 番号：議案第130号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian130.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第130号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第131号', 'bill', '立川市斎場指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian131.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第131号', 'bill', '立川市斎場指定管理者の指定について', 'in_committee', '厚生委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian131.pdf', (SELECT id FROM committees WHERE name = '厚生委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市斎場指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -445,7 +445,7 @@ SELECT id, 'normal', '立川市斎場指定管理者の指定について', 'や
 - 会期：令和8年第4回定例会
 - 番号：議案第131号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian131.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第131号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -457,12 +457,12 @@ SELECT id, 'hard', '立川市斎場指定管理者の指定について', 'や�
 - 会期：令和8年第4回定例会
 - 番号：議案第131号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian131.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第131号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第132号', 'bill', '立川市柏地域福祉サービスセンター指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第132号', 'bill', '立川市柏地域福祉サービスセンター指定管理者の指定について', 'in_committee', '厚生委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', (SELECT id FROM committees WHERE name = '厚生委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市柏地域福祉サービスセンター指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -472,7 +472,7 @@ SELECT id, 'normal', '立川市柏地域福祉サービスセンター指定管�
 - 会期：令和8年第4回定例会
 - 番号：議案第132号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第132号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -484,12 +484,12 @@ SELECT id, 'hard', '立川市柏地域福祉サービスセンター指定管理
 - 会期：令和8年第4回定例会
 - 番号：議案第132号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第132号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第133号', 'bill', '立川市羽衣地域福祉サービスセンター指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第133号', 'bill', '立川市羽衣地域福祉サービスセンター指定管理者の指定について', 'in_committee', '厚生委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', (SELECT id FROM committees WHERE name = '厚生委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市羽衣地域福祉サービスセンター指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -499,7 +499,7 @@ SELECT id, 'normal', '立川市羽衣地域福祉サービスセンター指定�
 - 会期：令和8年第4回定例会
 - 番号：議案第133号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第133号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -511,12 +511,12 @@ SELECT id, 'hard', '立川市羽衣地域福祉サービスセンター指定管
 - 会期：令和8年第4回定例会
 - 番号：議案第133号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第133号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第134号', 'bill', '立川市上砂地域福祉サービスセンター指定管理者の指定について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第134号', 'bill', '立川市上砂地域福祉サービスセンター指定管理者の指定について', 'in_committee', '厚生委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf', (SELECT id FROM committees WHERE name = '厚生委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市上砂地域福祉サービスセンター指定管理者の指定について', 'やさしい解説は準備中です。', '## この議案について
@@ -526,7 +526,7 @@ SELECT id, 'normal', '立川市上砂地域福祉サービスセンター指定�
 - 会期：令和8年第4回定例会
 - 番号：議案第134号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第134号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -538,12 +538,12 @@ SELECT id, 'hard', '立川市上砂地域福祉サービスセンター指定管
 - 会期：令和8年第4回定例会
 - 番号：議案第134号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：厚生委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian132-134.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第134号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第135号', 'bill', '権利の放棄について', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian135.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第135号', 'bill', '権利の放棄について', 'in_committee', '総務委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian135.pdf', (SELECT id FROM committees WHERE name = '総務委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '権利の放棄について', 'やさしい解説は準備中です。', '## この議案について
@@ -553,7 +553,7 @@ SELECT id, 'normal', '権利の放棄について', 'やさしい解説は準備
 - 会期：令和8年第4回定例会
 - 番号：議案第135号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian135.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第135号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -565,12 +565,12 @@ SELECT id, 'hard', '権利の放棄について', 'やさしい解説は準備�
 - 会期：令和8年第4回定例会
 - 番号：議案第135号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian135.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第135号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第136号', 'bill', '立川市一般職の任期付職員の採用及び給与の特例に関する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian136.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第136号', 'bill', '立川市一般職の任期付職員の採用及び給与の特例に関する条例', 'in_committee', '総務委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian136.pdf', (SELECT id FROM committees WHERE name = '総務委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市一般職の任期付職員の採用及び給与の特例に関する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -580,7 +580,7 @@ SELECT id, 'normal', '立川市一般職の任期付職員の採用及び給与�
 - 会期：令和8年第4回定例会
 - 番号：議案第136号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian136.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第136号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -592,12 +592,12 @@ SELECT id, 'hard', '立川市一般職の任期付職員の採用及び給与の
 - 会期：令和8年第4回定例会
 - 番号：議案第136号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian136.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第136号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第137号', 'bill', '立川市都市計画税条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian137.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第137号', 'bill', '立川市都市計画税条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian137.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市都市計画税条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -607,7 +607,7 @@ SELECT id, 'normal', '立川市都市計画税条例の一部を改正する条�
 - 会期：令和8年第4回定例会
 - 番号：議案第137号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian137.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第137号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -619,12 +619,12 @@ SELECT id, 'hard', '立川市都市計画税条例の一部を改正する条例
 - 会期：令和8年第4回定例会
 - 番号：議案第137号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian137.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第137号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第138号', 'bill', '立川市下水道条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian138.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第138号', 'bill', '立川市下水道条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian138.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市下水道条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -634,7 +634,7 @@ SELECT id, 'normal', '立川市下水道条例の一部を改正する条例', '
 - 会期：令和8年第4回定例会
 - 番号：議案第138号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian138.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第138号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -646,12 +646,12 @@ SELECT id, 'hard', '立川市下水道条例の一部を改正する条例', '�
 - 会期：令和8年第4回定例会
 - 番号：議案第138号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian138.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第138号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第139号', 'bill', '立川市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian139.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第139号', 'bill', '立川市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian139.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -661,7 +661,7 @@ SELECT id, 'normal', '立川市家庭的保育事業等の設備及び運営に�
 - 会期：令和8年第4回定例会
 - 番号：議案第139号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian139.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第139号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -673,12 +673,12 @@ SELECT id, 'hard', '立川市家庭的保育事業等の設備及び運営に関
 - 会期：令和8年第4回定例会
 - 番号：議案第139号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian139.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第139号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第140号', 'bill', '立川市乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian140.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第140号', 'bill', '立川市乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian140.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -688,7 +688,7 @@ SELECT id, 'normal', '立川市乳児等通園支援事業の設備及び運営�
 - 会期：令和8年第4回定例会
 - 番号：議案第140号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian140.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第140号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -700,12 +700,12 @@ SELECT id, 'hard', '立川市乳児等通園支援事業の設備及び運営に
 - 会期：令和8年第4回定例会
 - 番号：議案第140号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian140.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第140号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第141号', 'bill', '立川市学童保育所条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian141.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第141号', 'bill', '立川市学童保育所条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian141.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市学童保育所条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -715,7 +715,7 @@ SELECT id, 'normal', '立川市学童保育所条例の一部を改正する条�
 - 会期：令和8年第4回定例会
 - 番号：議案第141号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian141.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第141号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -727,12 +727,12 @@ SELECT id, 'hard', '立川市学童保育所条例の一部を改正する条例
 - 会期：令和8年第4回定例会
 - 番号：議案第141号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian141.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第141号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第142号', 'bill', '立川市放課後児童健全育成事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian142.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第142号', 'bill', '立川市放課後児童健全育成事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian142.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市放課後児童健全育成事業の設備及び運営に関する基準を定める条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -742,7 +742,7 @@ SELECT id, 'normal', '立川市放課後児童健全育成事業の設備及び�
 - 会期：令和8年第4回定例会
 - 番号：議案第142号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian142.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第142号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -754,7 +754,7 @@ SELECT id, 'hard', '立川市放課後児童健全育成事業の設備及び運
 - 会期：令和8年第4回定例会
 - 番号：議案第142号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian142.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第142号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -867,7 +867,7 @@ SELECT id, 'hard', '立川市会計年度任用職員の報酬等に関する条
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第146号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年議案第147号', 'bill', '立川市一般職職員特殊勤務手当支給条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian147.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年議案第147号', 'bill', '立川市一般職職員特殊勤務手当支給条例の一部を改正する条例', 'approved', '令和8年12月7日、可決', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian147.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '立川市一般職職員特殊勤務手当支給条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
@@ -877,7 +877,7 @@ SELECT id, 'normal', '立川市一般職職員特殊勤務手当支給条例の�
 - 会期：令和8年第4回定例会
 - 番号：議案第147号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian147.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第147号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -889,7 +889,7 @@ SELECT id, 'hard', '立川市一般職職員特殊勤務手当支給条例の一
 - 会期：令和8年第4回定例会
 - 番号：議案第147号
 - 区分：市長提出議案
-- 審議の状況：提出
+- 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian147.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第147号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
