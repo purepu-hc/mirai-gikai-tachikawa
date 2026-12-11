@@ -57,7 +57,7 @@ WHERE NOT EXISTS (SELECT 1 FROM factions WHERE name = 'たちかわ自由民主�
 
 -- 議案・請願・陳情
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年陳情第14号', 'petition', 'ゲノム編集食品の表示の義務化を求める意見書提出に関する陳情', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou14.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年陳情第14号', 'petition', 'ゲノム編集食品の表示の義務化を求める意見書提出に関する陳情', 'in_committee', '総務委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou14.pdf', (SELECT id FROM committees WHERE name = '総務委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', 'ゲノム編集食品の表示の義務化を求める意見書提出に関する陳情', 'やさしい解説は準備中です。', '## この請願・陳情について
@@ -67,7 +67,7 @@ SELECT id, 'normal', 'ゲノム編集食品の表示の義務化を求める意�
 - 会期：令和8年第4回定例会
 - 番号：陳情第14号
 - 区分：陳情
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 資料（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou14.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028765.html' FROM bills WHERE bill_number = '令和8年陳情第14号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -79,12 +79,12 @@ SELECT id, 'hard', 'ゲノム編集食品の表示の義務化を求める意見
 - 会期：令和8年第4回定例会
 - 番号：陳情第14号
 - 区分：陳情
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 資料（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou14.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028765.html' FROM bills WHERE bill_number = '令和8年陳情第14号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
-VALUES ('令和8年陳情第15号', 'petition', '米価の決定は市場ではなく、農林水産省主催の国民会議が決定することを求める意見書の提出に関する陳情', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou15.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+VALUES ('令和8年陳情第15号', 'petition', '米価の決定は市場ではなく、農林水産省主催の国民会議が決定することを求める意見書の提出に関する陳情', 'in_committee', '総務委員会に付託', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou15.pdf', (SELECT id FROM committees WHERE name = '総務委員会' LIMIT 1), (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
 ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
 INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
 SELECT id, 'normal', '米価の決定は市場ではなく、農林水産省主催の国民会議が決定することを求める意見書の提出に関する陳情', 'やさしい解説は準備中です。', '## この請願・陳情について
@@ -94,7 +94,7 @@ SELECT id, 'normal', '米価の決定は市場ではなく、農林水産省主�
 - 会期：令和8年第4回定例会
 - 番号：陳情第15号
 - 区分：陳情
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 資料（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou15.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028765.html' FROM bills WHERE bill_number = '令和8年陳情第15号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
@@ -106,7 +106,7 @@ SELECT id, 'hard', '米価の決定は市場ではなく、農林水産省主催
 - 会期：令和8年第4回定例会
 - 番号：陳情第15号
 - 区分：陳情
-- 審議の状況：提出
+- 審議の状況：総務委員会に付託
 - 資料（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/765/r8-chinnjyou15.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028765.html' FROM bills WHERE bill_number = '令和8年陳情第15号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
