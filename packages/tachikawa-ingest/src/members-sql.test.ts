@@ -75,9 +75,9 @@ describe("議員マスターの実データ", () => {
     expect(validateMemberData(real)).toEqual([]);
   });
 
-  it("現職は28人、改選前に退いた議員は5人", () => {
+  it("現職は28人、以前の議員は7人（改選で退いた5人と任期の途中で議員でなくなった2人）", () => {
     expect(MEMBERS.filter((m) => m.isCurrent)).toHaveLength(28);
-    expect(MEMBERS.filter((m) => !m.isCurrent)).toHaveLength(5);
+    expect(MEMBERS.filter((m) => !m.isCurrent)).toHaveLength(7);
   });
 
   it("現任期の議席は1〜28番が1人ずつ", () => {

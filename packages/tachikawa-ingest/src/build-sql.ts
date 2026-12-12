@@ -8,6 +8,9 @@ import type { CouncilSessionDef } from "./masters";
 import type { BillListRow } from "./parse-bill-list";
 
 /** SQL の文字列リテラル（シングルクォートを二重化） */
+/** いまは無い委員会の表示順の開始値（いまの委員会と混ざらないように） */
+export const PAST_COMMITTEE_SORT_BASE = 100;
+
 export function sqlString(value: string | null): string {
   if (value === null) return "NULL";
   return `'${value.replace(/'/g, "''")}'`;
@@ -118,6 +121,13 @@ export function buildSql(input: BuildSqlInput): string {
     out.push(
       `INSERT INTO committees (name, description, sort_order)`,
       `SELECT ${sqlString(c.name)}, ${sqlString(c.description)}, ${i + 1}`,
+      `WHERE NOT EXISTS (SELECT 1 FROM committees WHERE name = ${sqlString(c.name)});`
+    );
+  });
+  (session.pastCommittees ?? []).forEach((c, i) => {
+    out.push(
+      `INSERT INTO committees (name, description, sort_order, is_active)`,
+      `SELECT ${sqlString(c.name)}, ${sqlString(c.description)}, ${PAST_COMMITTEE_SORT_BASE + i + 1}, false`,
       `WHERE NOT EXISTS (SELECT 1 FROM committees WHERE name = ${sqlString(c.name)});`
     );
   });

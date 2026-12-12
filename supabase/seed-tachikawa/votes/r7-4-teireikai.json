@@ -1,0 +1,173 @@
+{
+  "session": "r7-4-teireikai",
+  "source": {
+    "title": "たちかわ市議会便り 第341号（令和8年2月10日発行）8ページ「各議案等に対する賛否」",
+    "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/026/342/341-8.pdf",
+    "note": "表の読み取りは、PDFの文字の位置と、原本の画像を画面に大きく表示したものの両方で確認した（2026-12-12）。議長は表決に加わらない（※1）。会派名の欄が空白の議員（江口元気）は会派として登録せず、議員単位の賛否だけを記号から登録する。"
+  },
+  "factions": [
+    {
+      "name": "公明党",
+      "abbr": "公明"
+    },
+    {
+      "name": "日本共産党",
+      "abbr": "共産"
+    },
+    {
+      "name": "立憲ネット緑たちかわ",
+      "abbr": "立･ネ･緑"
+    },
+    {
+      "name": "自民党クラブ",
+      "abbr": "ク"
+    },
+    {
+      "name": "国民民主党",
+      "abbr": "国"
+    },
+    {
+      "name": "安進会",
+      "abbr": "安"
+    },
+    {
+      "name": "自由民主党",
+      "abbr": "民"
+    },
+    {
+      "name": "都民ファーストの会立川市議会",
+      "abbr": "都"
+    },
+    {
+      "name": "たちかわ自民党",
+      "abbr": "自"
+    }
+  ],
+  "split": [
+    {
+      "billNumber": "令和7年陳情第21号",
+      "title": "最高裁判決に基づき全ての生活保護利用者に対する速やかな被害回復措置を求める陳情",
+      "against": [
+        "公明党",
+        "自民党クラブ",
+        "安進会",
+        "自由民主党",
+        "都民ファーストの会立川市議会",
+        "たちかわ自民党"
+      ],
+      "result": "不採択",
+      "memberMarks": {
+        "eguchi-genki": "against"
+      }
+    }
+  ],
+  "unanimous": {
+    "billCount": 36,
+    "adoptedPetitions": [],
+    "rejectedPetitions": [
+      "令和7年陳情第18号",
+      "令和7年陳情第19号"
+    ]
+  },
+  "roster": {
+    "chair": "fukushima-masami",
+    "columns": [
+      {
+        "member": "fukushima-masami",
+        "faction": "公明党"
+      },
+      {
+        "member": "ito-yukihide",
+        "faction": "公明党"
+      },
+      {
+        "member": "takaguchi-yasuhiko",
+        "faction": "公明党"
+      },
+      {
+        "member": "yamamoto-michiyo",
+        "faction": "公明党"
+      },
+      {
+        "member": "kadokura-masako",
+        "faction": "公明党"
+      },
+      {
+        "member": "oosawa-junichi",
+        "faction": "公明党"
+      },
+      {
+        "member": "se-nobuhiro",
+        "faction": "公明党"
+      },
+      {
+        "member": "kamijo-shoichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "asakawa-shuichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "wakaki-sanae",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nagamoto-kyoko",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nakamachi-satoshi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "inahashi-yumiko",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "watanabe-chuji",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "yamamoto-yosuke",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "abe-misa",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "hara-yuki",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "nakayama-hitomi",
+        "faction": "自民党クラブ"
+      },
+      {
+        "member": "ooishi-fumio",
+        "faction": "国民民主党"
+      },
+      {
+        "member": "toyama-taro",
+        "faction": "安進会"
+      },
+      {
+        "member": "eguchi-genki",
+        "faction": null
+      },
+      {
+        "member": "kumekawa-toshio",
+        "faction": "自由民主党"
+      },
+      {
+        "member": "ishitobi-kaori",
+        "faction": "都民ファーストの会立川市議会"
+      },
+      {
+        "member": "takahata-nami",
+        "faction": "たちかわ自民党"
+      }
+    ]
+  }
+}

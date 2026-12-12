@@ -40,6 +40,11 @@ INSERT INTO vote_events (bill_id, council_session_id, result, granularity, is_un
 SELECT b.id, b.council_session_id, '不採択', 'member', true, 'たちかわ市議会便り 第343号（令和8年7月10日発行）8ページ「各議案等に対する賛否」', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/027/892/343-8.pdf' FROM bills b WHERE b.council_session_id = (SELECT id FROM council_sessions WHERE slug = 'r8-2-teireikai') AND b.bill_type = 'petition' AND b.bill_number IN ('令和8年陳情第3号', '令和8年陳情第4号', '令和8年陳情第5号', '令和8年陳情第7号')
 ON CONFLICT (bill_id, body, motion_type) DO UPDATE SET result = EXCLUDED.result, granularity = EXCLUDED.granularity, is_unanimous = EXCLUDED.is_unanimous, source_title = EXCLUDED.source_title, source_url = EXCLUDED.source_url, updated_at = now();
 
+-- 採決日と結果を議案一覧の「議決年月日、結果」から入れる（表の結果欄があればそちらを優先）
+UPDATE vote_events v SET vote_date = make_date(2018 + (x.m[1])::int, (x.m[2])::int, (x.m[3])::int), result = COALESCE(v.result, x.m[4]), updated_at = now()
+FROM (SELECT b.id, regexp_match(b.status_note, '^令和(\d+)年(\d+)月(\d+)日、(.+)$') AS m FROM bills b WHERE b.council_session_id = (SELECT id FROM council_sessions WHERE slug = 'r8-2-teireikai')) x
+WHERE x.id = v.bill_id AND x.m IS NOT NULL AND v.body = 'plenary' AND v.motion_type = 'original';
+
 -- この会期の採決の会派・議員の賛否を入れ直す
 DELETE FROM group_votes WHERE vote_event_id IN (SELECT v.id FROM vote_events v JOIN bills b ON b.id = v.bill_id WHERE b.council_session_id = (SELECT id FROM council_sessions WHERE slug = 'r8-2-teireikai') AND b.bill_number NOT IN ('令和8年陳情第8号') AND v.body = 'plenary' AND v.motion_type = 'original');
 DELETE FROM member_votes WHERE vote_event_id IN (SELECT v.id FROM vote_events v JOIN bills b ON b.id = v.bill_id WHERE b.council_session_id = (SELECT id FROM council_sessions WHERE slug = 'r8-2-teireikai') AND b.bill_number NOT IN ('令和8年陳情第8号') AND v.body = 'plenary' AND v.motion_type = 'original');

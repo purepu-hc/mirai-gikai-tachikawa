@@ -33,7 +33,7 @@ export type MemberVoteRow = {
 export type GroupVoteRow = {
   billNumber: string;
   faction: string;
-  option: "for" | "against" | "absent" | "split";
+  option: "for" | "against" | "absent" | "left" | "split";
   comment: string | null;
 };
 
@@ -119,27 +119,36 @@ export function expandSplitMemberVotes(
 }
 
 /**
- * 賛否が分かれたものの、会派単位の賛否（原典の結合セルの形）。
- * 会派の中で賛成と反対の両方の議員がいたときは split
+ * 会派の表決を、表に名前が並ぶ所属議員の記号から決める（議長は除く）。
+ * - 賛成と反対の両方がいれば split
+ * - 賛成か反対のどちらかがいれば、それ（一部の退席・欠席はコメントで補う）
+ * - 全員が退席なら left、全員が欠席（または退席と欠席）なら absent
+ * - 議長しかいない会派は、会派の欄（against・absent）から決める
  */
+export function groupOptionFromMembers(
+  options: VoteOption[]
+): GroupVoteRow["option"] | null {
+  const set = new Set(options.filter((o) => o !== "chair"));
+  if (set.size === 0) return null;
+  if (set.has("for") && set.has("against")) return "split";
+  if (set.has("for")) return "for";
+  if (set.has("against")) return "against";
+  if (set.size === 1 && set.has("left")) return "left";
+  return "absent";
+}
+
+/** 賛否が分かれたものの、会派単位の賛否（原典の表の形） */
 export function expandSplitGroupVotes(data: FactionVoteData): GroupVoteRow[] {
   const members = expandSplitMemberVotes(data);
   return data.split.flatMap((s) =>
     data.factions.map((f): GroupVoteRow => {
-      const options = new Set(
-        members
-          .filter(
-            (m) =>
-              m.billNumber === s.billNumber &&
-              m.faction === f.name &&
-              (m.option === "for" || m.option === "against")
-          )
-          .map((m) => m.option)
-      );
+      const options = members
+        .filter((m) => m.billNumber === s.billNumber && m.faction === f.name)
+        .map((m) => m.option);
       return {
         billNumber: s.billNumber,
         faction: f.name,
-        option: options.size > 1 ? "split" : factionOption(s, f.name),
+        option: groupOptionFromMembers(options) ?? factionOption(s, f.name),
         comment: s.comments?.[f.name] ?? null,
       };
     })
@@ -248,6 +257,15 @@ export function buildMemberVoteSql(data: FactionVoteData): string {
   bulkEvents("全員一致の議案", null, unanimousBills);
   if (adoptedPetitions.length > 0) bulkEvents("全員一致で採択", "採択", adoptedWhere);
   if (rejectedPetitions.length > 0) bulkEvents("全員一致で不採択", "不採択", rejectedWhere);
+
+  // 採決日と結果（議案一覧の「議決年月日、結果」。例: 令和7年3月24日、可決）
+  out.push(
+    "",
+    "-- 採決日と結果を議案一覧の「議決年月日、結果」から入れる（表の結果欄があればそちらを優先）",
+    "UPDATE vote_events v SET vote_date = make_date(2018 + (x.m[1])::int, (x.m[2])::int, (x.m[3])::int), result = COALESCE(v.result, x.m[4]), updated_at = now()",
+    `FROM (SELECT b.id, regexp_match(b.status_note, '^令和(\\d+)年(\\d+)月(\\d+)日、(.+)$') AS m FROM bills b WHERE ${inSession}) x`,
+    "WHERE x.id = v.bill_id AND x.m IS NOT NULL AND v.body = 'plenary' AND v.motion_type = 'original';"
+  );
 
   // 入れ直し
   out.push(

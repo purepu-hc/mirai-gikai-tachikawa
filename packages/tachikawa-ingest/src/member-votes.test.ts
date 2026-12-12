@@ -8,6 +8,7 @@ import {
   buildMemberVoteSql,
   expandSplitGroupVotes,
   expandSplitMemberVotes,
+  groupOptionFromMembers,
   unanimousMembers,
   validateRoster,
 } from "./member-votes";
@@ -125,6 +126,17 @@ describe("expandSplitGroupVotes", () => {
   });
 });
 
+describe("groupOptionFromMembers", () => {
+  it("議長を除いて決める", () => {
+    expect(groupOptionFromMembers(["chair", "for", "for"])).toBe("for");
+    expect(groupOptionFromMembers(["for", "left"])).toBe("for");
+    expect(groupOptionFromMembers(["for", "against"])).toBe("split");
+    expect(groupOptionFromMembers(["left"])).toBe("left");
+    expect(groupOptionFromMembers(["absent"])).toBe("absent");
+    expect(groupOptionFromMembers(["chair"])).toBeNull();
+  });
+});
+
 describe("unanimousMembers", () => {
   it("議長と、出席が確認できない会派の議員を除く", () => {
     const data = { ...base, unanimousExcluded: ["B党"] };
@@ -148,9 +160,19 @@ describe("buildMemberVoteSql", () => {
   });
 });
 
-describe("実データ（市議会便り第342・343・345号）", () => {
+describe("実データ（市議会便り第337〜343・345号）", () => {
   const slugs = new Set(MEMBERS.map((m) => m.slug));
-  for (const session of ["r8-1-teireikai", "r8-2-teireikai", "r8-3-teireikai"]) {
+  for (const session of [
+    "r6-4-teireikai",
+    "r7-1-teireikai",
+    "r7-2-teireikai",
+    "r7-3-teireikai",
+    "r7-4-teireikai",
+    "r7-1-rinjikai",
+    "r8-1-teireikai",
+    "r8-2-teireikai",
+    "r8-3-teireikai",
+  ]) {
     it(`${session}: 矛盾がなく、議員はすべて登録済み`, () => {
       const data = loadVotes(session);
       expect(validateRoster(data)).toEqual([]);
@@ -171,5 +193,31 @@ describe("実データ（市議会便り第342・343・345号）", () => {
     const data = loadVotes("r8-3-teireikai");
     expect(data.roster?.chair).toBe("kihara-hiroshi");
     expect(data.roster?.columns).toHaveLength(28);
+  });
+});
+
+describe("実データ（令和7年以前）", () => {
+  it("r7-3: 補正予算（第6号）は高口議員が退席、公明党は賛成", () => {
+    const data = loadVotes("r7-3-teireikai");
+    const members = expandSplitMemberVotes(data).filter(
+      (m) => m.billNumber === "令和7年議案第80号"
+    );
+    expect(members.find((m) => m.member === "takaguchi-yasuhiko")).toMatchObject(
+      { option: "left", basis: "individual_mark" }
+    );
+    const groups = expandSplitGroupVotes(data).filter(
+      (g) => g.billNumber === "令和7年議案第80号"
+    );
+    expect(groups.find((g) => g.faction === "公明党")?.option).toBe("for");
+  });
+
+  it("r6-4: 一人会派の退席は会派も退席、欠席は会派も欠席", () => {
+    const groups = expandSplitGroupVotes(loadVotes("r6-4-teireikai"));
+    expect(
+      groups.find((g) => g.faction === "都民ファーストの会立川市議会")?.option
+    ).toBe("left");
+    expect(groups.find((g) => g.faction === "日本維新の会")?.option).toBe(
+      "absent"
+    );
   });
 });

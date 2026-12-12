@@ -82,7 +82,15 @@ export function validateFactionVoteData(data: FactionVoteData): string[] {
     for (const name of overlap) {
       errors.push(`${s.billNumber}: 会派「${name}」が反対と欠席の両方にあります`);
     }
-    if (s.against.length === 0) {
+    const hasOtherMark = Object.values(s.memberMarks ?? {}).some(
+      (m) => m !== "for"
+    );
+    // 反対がなくても、退席・欠席があると「賛否が分かれたもの」に載る
+    if (
+      s.against.length === 0 &&
+      (s.absent ?? []).length === 0 &&
+      !hasOtherMark
+    ) {
       errors.push(
         `${s.billNumber}: 反対した会派がありません（全員一致なら split に入れない）`
       );
