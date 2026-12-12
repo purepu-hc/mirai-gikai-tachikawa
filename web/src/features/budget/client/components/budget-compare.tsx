@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { routes } from "@/lib/routes";
 import type { ComparisonData } from "../../shared/types/budget";
+import type { FiscalTrendData } from "../../shared/types/debt";
 import { COMPARE_DESC } from "../../shared/utils/budget-labels";
 import {
   type CompareStat,
@@ -24,6 +25,7 @@ import {
 } from "../../shared/utils/compare-stats";
 import { formatPerCapita } from "../../shared/utils/format-yen";
 import { DumbbellMarks, IndexMarks } from "./budget-compare-chart";
+import { FiscalTrend } from "./fiscal-trend";
 
 type Mode = "amount" | "index";
 
@@ -42,10 +44,11 @@ const cardClass = "rounded-2xl border border-mirai-border bg-white p-4";
 
 interface BudgetCompareProps {
   data: ComparisonData;
+  trend: FiscalTrendData;
 }
 
 /** 立川市の1人あたり歳出（令和6年度決算）を多摩26市とくらべるページ */
-export function BudgetCompare({ data }: BudgetCompareProps) {
+export function BudgetCompare({ data, trend }: BudgetCompareProps) {
   const cities = data.cities;
   const target = cities.find((c) => c.name === TARGET_NAME);
   const [mode, setMode] = useState<Mode>("amount");
@@ -411,6 +414,8 @@ export function BudgetCompare({ data }: BudgetCompareProps) {
         </div>
       </section>
 
+      <FiscalTrend data={trend} />
+
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">立川市について知っておきたいこと</h2>
         <ul
@@ -509,6 +514,18 @@ export function BudgetCompare({ data }: BudgetCompareProps) {
           <p>人口：{data.meta.pop_basis}（同じ資料の「概況」）</p>
           <p>
             確かめたこと：26市すべてで、使い道の内訳を足すと使い道の額に、使い道を足すと総務省の「歳出総額」に、1千円単位で一致することを確かめています。
+          </p>
+          <p>
+            財政の健康診断の推移：総務省「市町村別決算状況調」（都市別の概況）と「
+            <a
+              href="https://www.soumu.go.jp/iken/ruiji/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              類似団体別市町村財政指数表
+            </a>
+            」（概況2、都道府県別団体名一覧表）の各年度版。類似団体の市の選び方は、財政力指数の平均が総務省の公表値と一致することで確かめています。
           </p>
         </div>
       </section>

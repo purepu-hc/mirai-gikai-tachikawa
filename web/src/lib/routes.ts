@@ -58,6 +58,7 @@ export const routes = {
   // ── 予算の見える化 ────────────────────────────────
   budget: () => "/budget" as const,
   budgetCompare: () => "/budget/compare" as const,
+  budgetDebt: () => "/budget/debt" as const,
 
   // ── その他 ────────────────────────────────────────
   faq: () => "/faq" as const,
