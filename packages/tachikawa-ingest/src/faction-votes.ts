@@ -1,5 +1,16 @@
 import { sqlString } from "./build-sql";
 
+/** 表の議員ごとの記号: ○ 賛成、× 反対、－ 退席、欠 欠席 */
+export type MemberMark = "for" | "against" | "left" | "absent";
+
+/** 賛否表の「議員名」欄（左から順に） */
+export type Roster = {
+  /** 議長（表決に加わらない。表の「※」） */
+  chair: string;
+  /** faction は表の会派欄の会派名（factions[].name）。会派名の欄が空白の議員は null */
+  columns: { member: string; faction: string | null }[];
+};
+
 /**
  * 会派別賛否の入力データ（supabase/seed-tachikawa/votes/<会期>.json）。
  * 「たちかわ市議会便り」の「各議案等に対する賛否」の表を、手で（目視と座標で確認して）書き起こしたもの。
@@ -21,7 +32,16 @@ export type FactionVoteData = {
     /** 欠席した会派（会派の全員が欠席）。賛否を登録しない */
     absent?: string[];
     comments?: Record<string, string>;
+    /** 表の「結果」欄（例: 可決、認定、採択、不採択） */
+    result?: string;
+    /**
+     * 議員ごとの記号（会派の結合セルと違うもの、会派を構成しない議員の欄）。
+     * キーは council_members.slug。議員単位の賛否（member-votes.ts）で使う
+     */
+    memberMarks?: Record<string, MemberMark>;
   }[];
+  /** 表の「議員名」欄（議員単位の賛否に使う。member-votes.ts） */
+  roster?: Roster;
   /**
    * 全員一致だったもの。
    * - 議案：会期内の議案（請願・陳情以外）のうち split と notVoted 以外は全会派「賛成」。billCount は確認用の件数

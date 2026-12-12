@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: `議員が見つかりません | ${siteConfig.siteName}`, robots };
   return {
     title: `${displayName(result.member.name)} | ${siteConfig.siteName}`,
-    description: `${siteConfig.councilName}議員が掲げたテーマと、議会で取り上げたテーマ（一般質問）です。`,
+    description: `${siteConfig.councilName}議員が掲げたテーマ、議会で取り上げたテーマ（一般質問）、本会議での賛否です。`,
     robots,
   };
 }
@@ -48,6 +48,7 @@ export default async function MemberPage({ params }: Props) {
           member={result.member}
           questions={result.questions}
           pledges={result.pledges}
+          votes={result.votes}
           today={today}
         />
       )}

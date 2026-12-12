@@ -4,6 +4,7 @@ import type {
   GeneralQuestion,
   Member,
   MemberPledge,
+  MemberVote,
 } from "../../shared/types/member";
 import {
   findElectionBlackouts,
@@ -11,6 +12,7 @@ import {
   findMemberBySlug,
   findMembers,
   findPledgesByMember,
+  findVotesByMember,
 } from "../repositories/member-repository";
 
 type MemberRow = NonNullable<Awaited<ReturnType<typeof findMemberBySlug>>>;
@@ -82,6 +84,30 @@ function toQuestion(row: QuestionRow): GeneralQuestion {
   };
 }
 
+type VoteRow = Awaited<ReturnType<typeof findVotesByMember>>[number];
+
+function toVote(row: VoteRow): MemberVote | null {
+  const event = one(row.vote_events);
+  const bill = one(event?.bills ?? null);
+  const session = one(event?.council_sessions ?? null);
+  if (!event || !bill || !session) return null;
+  return {
+    option: row.option,
+    basis: row.basis,
+    factionName: one(row.factions)?.name ?? null,
+    isUnanimous: event.is_unanimous,
+    result: event.result,
+    sourceTitle: event.source_title,
+    sourceUrl: event.source_url,
+    billId: bill.id,
+    billNumber: bill.bill_number,
+    billName: bill.name,
+    isBillPublished: bill.publish_status === "published",
+    sessionName: session.name,
+    sessionStartDate: session.start_date,
+  };
+}
+
 function toBlackouts(
   rows: Awaited<ReturnType<typeof findElectionBlackouts>>
 ): ElectionBlackout[] {
@@ -109,14 +135,15 @@ export const getMembers = unstable_cache(
   { revalidate: 600 }
 );
 
-/** 議員1人分（一般質問・掲げたテーマ・選挙期間つき） */
+/** 議員1人分（一般質問・掲げたテーマ・本会議での表決・選挙期間つき） */
 export const getMemberDetail = unstable_cache(
   async (slug: string) => {
     const row = await findMemberBySlug(slug);
     if (!row) return null;
-    const [questions, pledges, blackouts] = await Promise.all([
+    const [questions, pledges, votes, blackouts] = await Promise.all([
       findGeneralQuestionsByMember(row.id),
       findPledgesByMember(row.id),
+      findVotesByMember(row.id),
       findElectionBlackouts(),
     ]);
     return {
@@ -130,6 +157,7 @@ export const getMemberDetail = unstable_cache(
           checkedAt: p.checked_at,
         })
       ),
+      votes: votes.map(toVote).filter((v): v is MemberVote => v !== null),
       blackouts: toBlackouts(blackouts),
     };
   },

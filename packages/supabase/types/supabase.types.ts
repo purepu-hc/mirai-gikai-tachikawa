@@ -835,6 +835,51 @@ export type Database = {
           },
         ]
       }
+      group_votes: {
+        Row: {
+          comment: string | null
+          created_at: string
+          faction_id: string
+          id: string
+          option: Database["public"]["Enums"]["group_vote_option_enum"]
+          updated_at: string
+          vote_event_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          faction_id: string
+          id?: string
+          option: Database["public"]["Enums"]["group_vote_option_enum"]
+          updated_at?: string
+          vote_event_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          faction_id?: string
+          id?: string
+          option?: Database["public"]["Enums"]["group_vote_option_enum"]
+          updated_at?: string
+          vote_event_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_votes_faction_id_fkey"
+            columns: ["faction_id"]
+            isOneToOne: false
+            referencedRelation: "factions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_votes_vote_event_id_fkey"
+            columns: ["vote_event_id"]
+            isOneToOne: false
+            referencedRelation: "vote_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       interview_configs: {
         Row: {
           bill_id: string
@@ -1112,6 +1157,61 @@ export type Database = {
           },
         ]
       }
+      member_votes: {
+        Row: {
+          basis: Database["public"]["Enums"]["vote_basis_enum"]
+          created_at: string
+          faction_id: string | null
+          id: string
+          member_id: string
+          option: Database["public"]["Enums"]["vote_option_enum"]
+          updated_at: string
+          vote_event_id: string
+        }
+        Insert: {
+          basis: Database["public"]["Enums"]["vote_basis_enum"]
+          created_at?: string
+          faction_id?: string | null
+          id?: string
+          member_id: string
+          option: Database["public"]["Enums"]["vote_option_enum"]
+          updated_at?: string
+          vote_event_id: string
+        }
+        Update: {
+          basis?: Database["public"]["Enums"]["vote_basis_enum"]
+          created_at?: string
+          faction_id?: string | null
+          id?: string
+          member_id?: string
+          option?: Database["public"]["Enums"]["vote_option_enum"]
+          updated_at?: string
+          vote_event_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_votes_faction_id_fkey"
+            columns: ["faction_id"]
+            isOneToOne: false
+            referencedRelation: "factions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_votes_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "council_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_votes_vote_event_id_fkey"
+            columns: ["vote_event_id"]
+            isOneToOne: false
+            referencedRelation: "vote_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       preview_tokens: {
         Row: {
           bill_id: string
@@ -1178,6 +1278,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      source_profiles: {
+        Row: {
+          checked_at: string
+          created_at: string
+          doc_kind: string
+          format: string
+          id: string
+          notes: string | null
+          sort_order: number
+          source_name: string
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          checked_at: string
+          created_at?: string
+          doc_kind: string
+          format: string
+          id?: string
+          notes?: string | null
+          sort_order?: number
+          source_name: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          checked_at?: string
+          created_at?: string
+          doc_kind?: string
+          format?: string
+          id?: string
+          notes?: string | null
+          sort_order?: number
+          source_name?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
       }
       tags: {
         Row: {
@@ -1342,6 +1481,72 @@ export type Database = {
             columns: ["bill_id"]
             isOneToOne: false
             referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vote_events: {
+        Row: {
+          bill_id: string
+          body: string
+          council_session_id: string
+          created_at: string
+          granularity: Database["public"]["Enums"]["vote_granularity_enum"]
+          id: string
+          is_unanimous: boolean
+          motion_type: string
+          note: string | null
+          result: string | null
+          source_title: string
+          source_url: string
+          updated_at: string
+          vote_date: string | null
+        }
+        Insert: {
+          bill_id: string
+          body?: string
+          council_session_id: string
+          created_at?: string
+          granularity: Database["public"]["Enums"]["vote_granularity_enum"]
+          id?: string
+          is_unanimous?: boolean
+          motion_type?: string
+          note?: string | null
+          result?: string | null
+          source_title: string
+          source_url: string
+          updated_at?: string
+          vote_date?: string | null
+        }
+        Update: {
+          bill_id?: string
+          body?: string
+          council_session_id?: string
+          created_at?: string
+          granularity?: Database["public"]["Enums"]["vote_granularity_enum"]
+          id?: string
+          is_unanimous?: boolean
+          motion_type?: string
+          note?: string | null
+          result?: string | null
+          source_title?: string
+          source_url?: string
+          updated_at?: string
+          vote_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vote_events_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vote_events_council_session_id_fkey"
+            columns: ["council_session_id"]
+            isOneToOne: false
+            referencedRelation: "council_sessions"
             referencedColumns: ["id"]
           },
         ]
@@ -1533,6 +1738,13 @@ export type Database = {
         | "reported"
       chat_role_enum: "user" | "system" | "assistant"
       difficulty_level_enum: "normal" | "hard"
+      group_vote_option_enum:
+        | "for"
+        | "against"
+        | "abstain"
+        | "absent"
+        | "left"
+        | "split"
       interview_config_status_enum: "public" | "closed"
       interview_feedback_tag_enum:
         | "irrelevant_questions"
@@ -1556,6 +1768,26 @@ export type Database = {
         | "conditional_against"
         | "considering"
         | "continued_deliberation"
+      vote_basis_enum:
+        | "recorded_individual"
+        | "individual_mark"
+        | "group_expanded"
+        | "inferred_from_membership"
+        | "unanimous_expanded"
+      vote_granularity_enum:
+        | "member"
+        | "group"
+        | "count"
+        | "result_only"
+        | "unpublished"
+      vote_option_enum:
+        | "for"
+        | "against"
+        | "abstain"
+        | "absent"
+        | "left"
+        | "excluded"
+        | "chair"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1700,6 +1932,14 @@ export const Constants = {
       ],
       chat_role_enum: ["user", "system", "assistant"],
       difficulty_level_enum: ["normal", "hard"],
+      group_vote_option_enum: [
+        "for",
+        "against",
+        "abstain",
+        "absent",
+        "left",
+        "split",
+      ],
       interview_config_status_enum: ["public", "closed"],
       interview_feedback_tag_enum: [
         "irrelevant_questions",
@@ -1725,6 +1965,29 @@ export const Constants = {
         "conditional_against",
         "considering",
         "continued_deliberation",
+      ],
+      vote_basis_enum: [
+        "recorded_individual",
+        "individual_mark",
+        "group_expanded",
+        "inferred_from_membership",
+        "unanimous_expanded",
+      ],
+      vote_granularity_enum: [
+        "member",
+        "group",
+        "count",
+        "result_only",
+        "unpublished",
+      ],
+      vote_option_enum: [
+        "for",
+        "against",
+        "abstain",
+        "absent",
+        "left",
+        "excluded",
+        "chair",
       ],
     },
   },

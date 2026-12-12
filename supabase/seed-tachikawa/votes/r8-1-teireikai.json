@@ -49,21 +49,33 @@
       "title": "令和８年度立川市一般会計予算",
       "against": [
         "自由民主党"
-      ]
+      ],
+      "result": "可決",
+      "memberMarks": {
+        "eguchi-genki": "for"
+      }
     },
     {
       "billNumber": "令和8年議案第4号",
       "title": "令和８年度立川市特別会計国民健康保険事業予算",
       "against": [
         "日本共産党"
-      ]
+      ],
+      "result": "可決",
+      "memberMarks": {
+        "eguchi-genki": "for"
+      }
     },
     {
       "billNumber": "令和8年議案第29号",
       "title": "立川市国民健康保険条例の一部改正",
       "against": [
         "日本共産党"
-      ]
+      ],
+      "result": "可決",
+      "memberMarks": {
+        "eguchi-genki": "for"
+      }
     }
   ],
   "unanimous": {
@@ -72,6 +84,107 @@
     "rejectedPetitions": [
       "令和7年陳情第25号",
       "令和8年陳情第1号"
+    ]
+  },
+  "roster": {
+    "chair": "fukushima-masami",
+    "columns": [
+      {
+        "member": "fukushima-masami",
+        "faction": "公明党"
+      },
+      {
+        "member": "ito-yukihide",
+        "faction": "公明党"
+      },
+      {
+        "member": "takaguchi-yasuhiko",
+        "faction": "公明党"
+      },
+      {
+        "member": "yamamoto-michiyo",
+        "faction": "公明党"
+      },
+      {
+        "member": "kadokura-masako",
+        "faction": "公明党"
+      },
+      {
+        "member": "oosawa-junichi",
+        "faction": "公明党"
+      },
+      {
+        "member": "se-nobuhiro",
+        "faction": "公明党"
+      },
+      {
+        "member": "kamijo-shoichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "asakawa-shuichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "wakaki-sanae",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nagamoto-kyoko",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nakamachi-satoshi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "inahashi-yumiko",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "watanabe-chuji",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "yamamoto-yosuke",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "abe-misa",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "hara-yuki",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "nakayama-hitomi",
+        "faction": "自民党クラブ"
+      },
+      {
+        "member": "ooishi-fumio",
+        "faction": "国民民主党"
+      },
+      {
+        "member": "toyama-taro",
+        "faction": "安進会"
+      },
+      {
+        "member": "eguchi-genki",
+        "faction": null
+      },
+      {
+        "member": "kumekawa-toshio",
+        "faction": "自由民主党"
+      },
+      {
+        "member": "ishitobi-kaori",
+        "faction": "都民ファーストの会立川市議会"
+      },
+      {
+        "member": "takahata-nami",
+        "faction": "たちかわ自民党"
+      }
     ]
   }
 }
