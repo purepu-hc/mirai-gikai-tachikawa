@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "updated": "2026-12-12",
+    "population": 185000,
+    "sources": [
+      {
+        "label": "立川市 令和8年度一般会計予算及び事項別明細書（地方債の現在高の見込みに関する調書、公債費）",
+        "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/125/r8_ippan.pdf"
+      },
+      {
+        "label": "立川市 令和8年度予算案説明書（骨子）",
+        "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/124/r8kossi.pdf"
+      },
+      {
+        "label": "立川市 令和7年度決算説明資料（市債・公債費、健全化判断比率、財政力指数、経常収支比率）",
+        "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/117/r7kessannsetumeisiryou.pdf"
+      },
+      {
+        "label": "立川市 令和6年度決算説明資料（令和6年度の市債・債務残高）",
+        "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/117/r6kessansetsumei.pdf"
+      },
+      {
+        "label": "立川市 やさしい財政白書2022（財政再生基準、イエローカード・レッドカードのたとえ）",
+        "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/152/zaiseihakusho2022.pdf"
+      }
+    ]
+  },
+  "years": [
+    {
+      "label": "令和6年度",
+      "kind": "決算",
+      "start": 283.1,
+      "borrow": 23.7,
+      "repay": 28.2,
+      "end": 278.5,
+      "interest": null,
+      "caption": "令和6年度の終わりに残った借金",
+      "note": "返した額は、年度のはじめと終わりの残りから計算しました。"
+    },
+    {
+      "label": "令和7年度",
+      "kind": "決算",
+      "start": 278.5,
+      "borrow": 24.4,
+      "repay": 29.5,
+      "end": 273.5,
+      "interest": 1.4,
+      "caption": "令和7年度の終わりに残った借金",
+      "note": null
+    },
+    {
+      "label": "令和8年度",
+      "kind": "予算",
+      "start": 279.1,
+      "borrow": 7.2,
+      "repay": 31.6,
+      "end": 254.6,
+      "interest": 2.2,
+      "caption": "令和8年度の終わりに残る見込み",
+      "note": "予算は、令和7年度の終わりの残りを279.1億円と見込んでつくられています（決算では273.5億円でした）。"
+    }
+  ],
+  "kinds": {
+    "label": "令和8年度末の見込み",
+    "total": 254.6,
+    "building": 244.9,
+    "rinzai": 9.8
+  },
+  "newBorrowing": [
+    { "label": "学校など", "category": "教育", "oku": 3.774 },
+    { "label": "保育・福祉の施設など", "category": "民生", "oku": 1.755 },
+    { "label": "道路・公園など", "category": "土木", "oku": 1.198 },
+    { "label": "市の施設", "category": "総務", "oku": 0.303 },
+    { "label": "消防", "category": "消防", "oku": 0.173 }
+  ],
+  "balanceByPurpose": [
+    { "label": "学校など", "category": "教育", "oku": 98.24, "rinzai": false },
+    {
+      "label": "ごみ処理施設など",
+      "category": "衛生",
+      "oku": 49.82,
+      "rinzai": false
+    },
+    {
+      "label": "令和7年度に借りた分",
+      "category": "分野はまだ",
+      "oku": 29.99,
+      "rinzai": false
+    },
+    {
+      "label": "保育・福祉の施設など",
+      "category": "民生",
+      "oku": 24.56,
+      "rinzai": false
+    },
+    {
+      "label": "道路・公園など",
+      "category": "土木",
+      "oku": 15.51,
+      "rinzai": false
+    },
+    { "label": "市の施設", "category": "総務", "oku": 14.89, "rinzai": false },
+    {
+      "label": "災害で壊れた所の復旧",
+      "category": "災害復旧",
+      "oku": 10.19,
+      "rinzai": false
+    },
+    {
+      "label": "臨財債",
+      "category": "臨時財政対策債",
+      "oku": 9.76,
+      "rinzai": true
+    },
+    {
+      "label": "市営住宅",
+      "category": "公営住宅",
+      "oku": 1.29,
+      "rinzai": false
+    },
+    { "label": "消防", "category": "消防", "oku": 0.37, "rinzai": false }
+  ],
+  "obligations": {
+    "label": "令和7年度末",
+    "debt": 273.5,
+    "futurePayments": 380.4,
+    "sewer": 174.3,
+    "total": 828.2
+  },
+  "health": {
+    "label": "令和7年度の決算",
+    "zaiseiryoku": { "value": 1.213, "previous": 1.2 },
+    "keijo": {
+      "value": 86.6,
+      "previous": 87.1,
+      "peers": [
+        { "name": "武蔵野市", "value": 79.9 },
+        { "name": "府中市", "value": 85.2 },
+        { "name": "立川市", "value": 86.6 },
+        { "name": "三鷹市", "value": 89.2 },
+        { "name": "調布市", "value": 90.5 },
+        { "name": "日野市", "value": 92.4 },
+        { "name": "町田市", "value": 92.5 },
+        { "name": "小平市", "value": 92.9 },
+        { "name": "西東京市", "value": 93.2 },
+        { "name": "東村山市", "value": 96.8 }
+      ],
+      "peerAverage": 89.9
+    },
+    "jissitsuKosaihi": [
+      { "label": "令和3年度", "value": 1.8 },
+      { "label": "令和4年度", "value": 1.9 },
+      { "label": "令和5年度", "value": 2.7 },
+      { "label": "令和6年度", "value": 3.3 },
+      { "label": "令和7年度", "value": 3.5 }
+    ],
+    "law": [
+      {
+        "name": "実質赤字比率",
+        "description": "一般会計などが赤字になっていないか",
+        "value": null,
+        "valueNote": "赤字なし",
+        "yellow": 11.29,
+        "red": 20
+      },
+      {
+        "name": "連結実質赤字比率",
+        "description": "すべての会計をあわせて赤字になっていないか",
+        "value": null,
+        "valueNote": "赤字なし",
+        "yellow": 16.29,
+        "red": 30
+      },
+      {
+        "name": "実質公債費比率",
+        "description": "毎年の借金の返済がどれくらい重いか",
+        "value": 3.5,
+        "valueNote": null,
+        "yellow": 25,
+        "red": 35
+      },
+      {
+        "name": "将来負担比率",
+        "description": "これから払うことになる借金などがどれくらい重いか",
+        "value": null,
+        "valueNote": "負担なし",
+        "yellow": 350,
+        "red": null
+      }
+    ]
+  }
+}

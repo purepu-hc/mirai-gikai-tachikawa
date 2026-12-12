@@ -90,6 +90,16 @@
   --color-budget-etc: #8c938d;
   --color-budget-dot: #9aa8a0;
   --color-budget-highlight: #b4762a;
+  /* 借金のしくみページ（/budget/debt） */
+  --color-budget-debt-deep: #2f5a1c;
+  --color-budget-debt-water: #3d7fb8;
+  --color-budget-debt-water-light: #9fd0f5;
+  --color-budget-debt-borrow: #e0703a;
+  --color-budget-debt-repay: #4d7a2c;
+  --color-budget-debt-interest: #c9a35a;
+  --color-budget-card-yellow: #f2c98f;
+  --color-budget-card-yellow-ink: #a8650f;
+  --color-budget-card-red: #b8402f;
 
   /* Stance semantic colors */
   --color-stance-for-bg: #eef5e4;

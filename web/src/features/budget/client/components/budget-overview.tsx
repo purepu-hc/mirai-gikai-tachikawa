@@ -123,6 +123,12 @@ export function BudgetOverview({ data }: BudgetOverviewProps) {
         >
           多摩26市とくらべる（令和6年度決算）
         </Link>
+        <Link
+          href={routes.budgetDebt() as Route}
+          className="text-sm text-primary-accent underline underline-offset-2"
+        >
+          市の借金のしくみ（子ども向け）
+        </Link>
       </header>
 
       <section className="flex flex-col gap-3">
