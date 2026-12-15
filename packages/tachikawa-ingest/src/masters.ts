@@ -20,6 +20,11 @@ export type CouncilSessionDef = {
    * 過去の会期を取り込むときは false にして、いまの会期を上書きしないようにする
    */
   isCurrent: boolean;
+  /**
+   * この会期の議案一覧に出てくる、いまは無い委員会（名称変更前の委員会や、廃止した特別委員会）。
+   * 付託先として登録だけし、委員会の一覧には出さない（is_active = false）
+   */
+  pastCommittees?: { name: string; description: string }[];
 };
 
 /**
@@ -100,6 +105,109 @@ export const SESSIONS: Record<string, CouncilSessionDef> = {
     petitionListUrl:
       "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026375/1026381.html",
     isCurrent: false,
+  },
+  /**
+   * 出典: 令和7年第1回臨時会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1025999/1026021.html
+   */
+  "r7-1-rinjikai": {
+    name: "令和7年第1回臨時会",
+    slug: "r7-1-rinjikai",
+    startDate: "2025-12-25",
+    endDate: "2025-12-25",
+    eraYearLabel: "令和7年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1025999/1026022.html",
+    isCurrent: false,
+  },
+  /**
+   * 出典: 令和7年第4回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024618/1025317.html
+   */
+  "r7-4-teireikai": {
+    name: "令和7年第4回定例会",
+    slug: "r7-4-teireikai",
+    startDate: "2025-11-28",
+    endDate: "2025-12-18",
+    eraYearLabel: "令和7年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024618/1025318.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024618/1025319.html",
+    isCurrent: false,
+  },
+  /**
+   * 出典: 令和7年第3回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024617/1025301.html
+   */
+  "r7-3-teireikai": {
+    name: "令和7年第3回定例会",
+    slug: "r7-3-teireikai",
+    startDate: "2025-09-01",
+    endDate: "2025-09-29",
+    eraYearLabel: "令和7年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024617/1025302.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024617/1025304.html",
+    isCurrent: false,
+  },
+  /**
+   * 出典: 令和7年第2回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024613/1024612.html
+   */
+  "r7-2-teireikai": {
+    name: "令和7年第2回定例会",
+    slug: "r7-2-teireikai",
+    startDate: "2025-05-28",
+    endDate: "2025-06-26",
+    eraYearLabel: "令和7年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024613/1024684.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1024613/1024686.html",
+    isCurrent: false,
+  },
+  /**
+   * 出典: 令和7年第1回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1023559/1023560.html
+   */
+  "r7-1-teireikai": {
+    name: "令和7年第1回定例会",
+    slug: "r7-1-teireikai",
+    startDate: "2025-02-18",
+    endDate: "2025-03-24",
+    eraYearLabel: "令和7年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1023559/1023565.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1023558/1023559/1023578.html",
+    isCurrent: false,
+    pastCommittees: [
+      { name: "厚生産業委員会", description: "常任委員会（以前の名称）" },
+      { name: "環境建設委員会", description: "常任委員会（以前の名称）" },
+      { name: "第5次基本構想審査特別委員会", description: "特別委員会（令和7年第1回定例会）" },
+    ],
+  },
+  /**
+   * 出典: 令和6年第4回定例会日程表（会期は本会議の初日から最終日）
+   * https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1020501/1022963/1022964.html
+   */
+  "r6-4-teireikai": {
+    name: "令和6年第4回定例会",
+    slug: "r6-4-teireikai",
+    startDate: "2024-11-29",
+    endDate: "2024-12-23",
+    eraYearLabel: "令和6年",
+    billListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1020501/1022963/1022966.html",
+    petitionListUrl:
+      "https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1020501/1022963/1022967.html",
+    isCurrent: false,
+    pastCommittees: [
+      { name: "厚生産業委員会", description: "常任委員会（以前の名称）" },
+      { name: "環境建設委員会", description: "常任委員会（以前の名称）" },
+    ],
   },
 };
 

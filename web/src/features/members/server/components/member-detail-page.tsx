@@ -9,6 +9,7 @@ import type {
   GeneralQuestion,
   Member,
   MemberPledge,
+  MemberVote,
 } from "../../shared/types/member";
 import {
   buildQuestionTopics,
@@ -22,11 +23,13 @@ import {
 } from "../../shared/utils/member-status";
 import { CHAIR_NOTE, MEIBO_URL } from "../../shared/utils/sources";
 import { NoEvaluationNote } from "./member-notices";
+import { MemberVotesSection } from "./member-votes-section";
 
 interface MemberDetailPageProps {
   member: Member;
   questions: GeneralQuestion[];
   pledges: MemberPledge[];
+  votes: MemberVote[];
   today: string;
 }
 
@@ -34,6 +37,7 @@ export function MemberDetailPage({
   member,
   questions,
   pledges,
+  votes,
   today,
 }: MemberDetailPageProps) {
   const faction = findFactionOn(member.factions, today) ?? member.factions[0];
@@ -118,6 +122,10 @@ export function MemberDetailPage({
             ))}
           </div>
         )}
+      </Section>
+
+      <Section title="本会議での賛否">
+        <MemberVotesSection votes={votes} />
       </Section>
 
       <Section title="任期と会派">

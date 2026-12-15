@@ -60,6 +60,11 @@
       ],
       "comments": {
         "日本共産党": "所属議員5人のうち1人は退席"
+      },
+      "result": "不採択",
+      "memberMarks": {
+        "kamijo-shoichi": "left",
+        "eguchi-genki": "against"
       }
     }
   ],
@@ -77,5 +82,106 @@
   },
   "notVoted": [
     "令和8年陳情第8号"
-  ]
+  ],
+  "roster": {
+    "chair": "fukushima-masami",
+    "columns": [
+      {
+        "member": "fukushima-masami",
+        "faction": "公明党"
+      },
+      {
+        "member": "ito-yukihide",
+        "faction": "公明党"
+      },
+      {
+        "member": "takaguchi-yasuhiko",
+        "faction": "公明党"
+      },
+      {
+        "member": "yamamoto-michiyo",
+        "faction": "公明党"
+      },
+      {
+        "member": "kadokura-masako",
+        "faction": "公明党"
+      },
+      {
+        "member": "oosawa-junichi",
+        "faction": "公明党"
+      },
+      {
+        "member": "se-nobuhiro",
+        "faction": "公明党"
+      },
+      {
+        "member": "kamijo-shoichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "asakawa-shuichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "wakaki-sanae",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nagamoto-kyoko",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nakamachi-satoshi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "inahashi-yumiko",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "watanabe-chuji",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "yamamoto-yosuke",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "abe-misa",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "hara-yuki",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "nakayama-hitomi",
+        "faction": "自民党クラブ"
+      },
+      {
+        "member": "ooishi-fumio",
+        "faction": "国民民主党"
+      },
+      {
+        "member": "toyama-taro",
+        "faction": "安進会"
+      },
+      {
+        "member": "eguchi-genki",
+        "faction": null
+      },
+      {
+        "member": "kumekawa-toshio",
+        "faction": "自由民主党"
+      },
+      {
+        "member": "ishitobi-kaori",
+        "faction": "立川の未来"
+      },
+      {
+        "member": "takahata-nami",
+        "faction": "たちかわ自民党"
+      }
+    ]
+  }
 }

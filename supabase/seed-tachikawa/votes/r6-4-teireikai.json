@@ -1,0 +1,183 @@
+{
+  "session": "r6-4-teireikai",
+  "source": {
+    "title": "たちかわ市議会便り 第337号（令和7年2月10日発行）8ページ「各議案等に対する賛否」",
+    "url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/023/564/shigikaidayori337_8.pdf",
+    "note": "「都」（いしとびかおり）は退席（－）、「維」（さとうゆき）は欠席。会派の欄では両会派とも賛否を登録しない（absent）。議員単位では退席・欠席として登録する。日本維新の会は全員一致のものの採決日に出席していたか分からないため、全員一致の一括登録から外した。 表の読み取りは、PDFの文字の位置と、原本の画像を画面に大きく表示したものの両方で確認した（2026-12-12）。議長は表決に加わらない（※1）。会派名の欄が空白の議員（江口元気）は会派として登録せず、議員単位の賛否だけを記号から登録する。"
+  },
+  "factions": [
+    {
+      "name": "公明党",
+      "abbr": "公明"
+    },
+    {
+      "name": "日本共産党",
+      "abbr": "共産"
+    },
+    {
+      "name": "立憲ネット緑たちかわ",
+      "abbr": "立･ネ･緑"
+    },
+    {
+      "name": "たちかわ自民党・安進会",
+      "abbr": "自・安"
+    },
+    {
+      "name": "自民党クラブ",
+      "abbr": "ク"
+    },
+    {
+      "name": "国民民主党",
+      "abbr": "国"
+    },
+    {
+      "name": "自由民主党",
+      "abbr": "民"
+    },
+    {
+      "name": "都民ファーストの会立川市議会",
+      "abbr": "都"
+    },
+    {
+      "name": "日本維新の会",
+      "abbr": "維"
+    }
+  ],
+  "split": [
+    {
+      "billNumber": "令和6年議案第115号",
+      "title": "令和６年度立川市一般会計補正予算（第７号）",
+      "against": [],
+      "absent": [
+        "都民ファーストの会立川市議会",
+        "日本維新の会"
+      ],
+      "result": "可決",
+      "memberMarks": {
+        "eguchi-genki": "for",
+        "ishitobi-kaori": "left"
+      }
+    }
+  ],
+  "unanimous": {
+    "billCount": 38,
+    "adoptedPetitions": [
+      "令和6年陳情第8号",
+      "令和6年陳情第9号",
+      "令和6年陳情第10号"
+    ],
+    "rejectedPetitions": []
+  },
+  "unanimousExcluded": [
+    "日本維新の会"
+  ],
+  "roster": {
+    "chair": "fukushima-masami",
+    "columns": [
+      {
+        "member": "fukushima-masami",
+        "faction": "公明党"
+      },
+      {
+        "member": "ito-yukihide",
+        "faction": "公明党"
+      },
+      {
+        "member": "takaguchi-yasuhiko",
+        "faction": "公明党"
+      },
+      {
+        "member": "yamamoto-michiyo",
+        "faction": "公明党"
+      },
+      {
+        "member": "kadokura-masako",
+        "faction": "公明党"
+      },
+      {
+        "member": "oosawa-junichi",
+        "faction": "公明党"
+      },
+      {
+        "member": "se-nobuhiro",
+        "faction": "公明党"
+      },
+      {
+        "member": "kamijo-shoichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "asakawa-shuichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "wakaki-sanae",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nagamoto-kyoko",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nakamachi-satoshi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "inahashi-yumiko",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "watanabe-chuji",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "yamamoto-yosuke",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "abe-misa",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "hara-yuki",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "toyama-taro",
+        "faction": "たちかわ自民党・安進会"
+      },
+      {
+        "member": "matsumoto-akihiro",
+        "faction": "たちかわ自民党・安進会"
+      },
+      {
+        "member": "takahata-nami",
+        "faction": "たちかわ自民党・安進会"
+      },
+      {
+        "member": "nakayama-hitomi",
+        "faction": "自民党クラブ"
+      },
+      {
+        "member": "ooishi-fumio",
+        "faction": "国民民主党"
+      },
+      {
+        "member": "eguchi-genki",
+        "faction": null
+      },
+      {
+        "member": "kumekawa-toshio",
+        "faction": "自由民主党"
+      },
+      {
+        "member": "ishitobi-kaori",
+        "faction": "都民ファーストの会立川市議会"
+      },
+      {
+        "member": "sato-yuki",
+        "faction": "日本維新の会"
+      }
+    ]
+  }
+}

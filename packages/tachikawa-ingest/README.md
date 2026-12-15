@@ -32,6 +32,7 @@ pnpm --filter @mirai-gikai/tachikawa-ingest build-sql -- --session r8-3-teireika
 
 `src/masters.ts` の `SESSIONS` に会期を追加します（名称・スラッグ・会期の日付・議案番号に付ける年・議案一覧ページのURL）。
 委員会・会派の構成が変わったときも、出典ページを確認して `masters.ts` を更新してください。
+過去の会期の議案一覧に、いまは無い委員会（名称変更前の委員会や廃止した特別委員会）が付託先として出てくるときは、その会期の `pastCommittees` に書きます（`is_active = false` で登録され、委員会の一覧には出ません）。
 
 ## テスト
 

@@ -33,6 +33,10 @@ BEGIN
   IF n <> 1 THEN RAISE EXCEPTION '会派 % が % 件あります（1件のはず）', '自民党クラブ', n; END IF;
   SELECT count(*) INTO n FROM factions WHERE name = '都民ファーストの会立川市議会';
   IF n <> 1 THEN RAISE EXCEPTION '会派 % が % 件あります（1件のはず）', '都民ファーストの会立川市議会', n; END IF;
+  SELECT count(*) INTO n FROM factions WHERE name = 'たちかわ自民党・安進会';
+  IF n <> 1 THEN RAISE EXCEPTION '会派 % が % 件あります（1件のはず）', 'たちかわ自民党・安進会', n; END IF;
+  SELECT count(*) INTO n FROM factions WHERE name = '日本維新の会';
+  IF n <> 1 THEN RAISE EXCEPTION '会派 % が % 件あります（1件のはず）', '日本維新の会', n; END IF;
 END
 $check$;
 
@@ -86,55 +90,61 @@ INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_
 VALUES ('sasaki-takamasa', '佐々木　たかまさ', 'ささき　たかまさ', 16, 'https://sasataka.com/', 'https://x.com/sasaki_takamasa', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('se-nobuhiro', '瀬　順弘', 'せ　のぶひろ', 17, 'http://www.komei.or.jp/km/tachikawa-se-nobuhiro/', 'https://x.com/se_nobu', '2026-11-26'::date, true)
+VALUES ('sato-yuki', 'さとう　ゆき', 'さとう　ゆき', 17, NULL, NULL, '2026-11-26'::date, false)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('takaguchi-yasuhiko', '高口　靖彦', 'たかぐち　やすひこ', 18, NULL, NULL, '2026-11-26'::date, false)
+VALUES ('se-nobuhiro', '瀬　順弘', 'せ　のぶひろ', 18, 'http://www.komei.or.jp/km/tachikawa-se-nobuhiro/', 'https://x.com/se_nobu', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('takahata-nami', '髙畠　奈美', 'たかはた　なみ', 19, 'https://takahata-nami.net/', 'https://x.com/takahatanami', '2026-11-26'::date, true)
+VALUES ('takaguchi-yasuhiko', '高口　靖彦', 'たかぐち　やすひこ', 19, NULL, NULL, '2026-11-26'::date, false)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('toyama-taro', '頭山　太郎', 'とうやま　たろう', 20, NULL, NULL, '2026-11-26'::date, true)
+VALUES ('takahata-nami', '髙畠　奈美', 'たかはた　なみ', 20, 'https://takahata-nami.net/', 'https://x.com/takahatanami', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('tomita-itaru', '冨田　いたる', 'とみた　いたる', 21, 'https://www.itaru-tomita.com/', 'https://x.com/itaru1964', '2026-11-26'::date, true)
+VALUES ('toyama-taro', '頭山　太郎', 'とうやま　たろう', 21, NULL, NULL, '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('nakai-akiko', '中井　あきこ', 'なかい　あきこ', 22, 'https://lit.link/nakai-akiko', 'https://x.com/nakai_akikomei', '2026-11-26'::date, true)
+VALUES ('tomita-itaru', '冨田　いたる', 'とみた　いたる', 22, 'https://www.itaru-tomita.com/', 'https://x.com/itaru1964', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('nakamachi-satoshi', '中町　聡', 'なかまち　さとし', 23, 'https://jcp-tachikawa.jp/hp/giin#profile_nakamachi', 'https://x.com/Sts_Nakamachi', '2026-11-26'::date, true)
+VALUES ('nakai-akiko', '中井　あきこ', 'なかい　あきこ', 23, 'https://lit.link/nakai-akiko', 'https://x.com/nakai_akikomei', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('nagamoto-kyoko', '永元　香子', 'ながもと　きょうこ', 24, 'https://jcp-tachikawa.jp/hp/', 'https://x.com/kyoko8129', '2026-11-26'::date, true)
+VALUES ('nakamachi-satoshi', '中町　聡', 'なかまち　さとし', 24, 'https://jcp-tachikawa.jp/hp/giin#profile_nakamachi', 'https://x.com/Sts_Nakamachi', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('nakayama-hitomi', '中山　ひと美', 'なかやま　ひとみ', 25, 'http://www.nakayama-hitomi.jp/', 'https://x.com/nakayamahitomi', '2026-11-26'::date, true)
+VALUES ('nagamoto-kyoko', '永元　香子', 'ながもと　きょうこ', 25, 'https://jcp-tachikawa.jp/hp/', 'https://x.com/kyoko8129', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('hara-yuki', '原　ゆき', 'はら　ゆき', 26, 'https://harayuki.com/', 'https://x.com/yukiharappa', '2026-11-26'::date, true)
+VALUES ('nakayama-hitomi', '中山　ひと美', 'なかやま　ひとみ', 26, 'http://www.nakayama-hitomi.jp/', 'https://x.com/nakayamahitomi', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('hiyama-shogo', 'ひやま　昇吾', 'ひやま　しょうご', 27, 'https://s-hiyama.com/', 'https://x.com/shtachikawa06', '2026-11-26'::date, true)
+VALUES ('hara-yuki', '原　ゆき', 'はら　ゆき', 27, 'https://harayuki.com/', 'https://x.com/yukiharappa', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('fukushima-masami', '福島　正美', 'ふくしま　まさみ', 28, 'https://www.komei.or.jp/km/tachikawa-fukushima-masami/', 'https://x.com/mamfunks1960', '2026-11-26'::date, true)
+VALUES ('hiyama-shogo', 'ひやま　昇吾', 'ひやま　しょうご', 28, 'https://s-hiyama.com/', 'https://x.com/shtachikawa06', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('yata-kazuhisa', 'やた　一久', 'やた　かずひさ', 29, 'https://1link.jp/kazuhisayata', 'https://x.com/kazuhisayata', '2026-11-26'::date, true)
+VALUES ('fukushima-masami', '福島　正美', 'ふくしま　まさみ', 29, 'https://www.komei.or.jp/km/tachikawa-fukushima-masami/', 'https://x.com/mamfunks1960', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('yamamoto-michiyo', '山本　みちよ', 'やまもと　みちよ', 30, NULL, NULL, '2026-11-26'::date, false)
+VALUES ('matsumoto-akihiro', '松本　あきひろ', 'まつもと　あきひろ', 30, NULL, NULL, '2026-11-26'::date, false)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('yamamoto-yosuke', '山本　洋輔', 'やまもと　ようすけ', 31, 'http://yamamoto-yosuke.com/', 'https://x.com/Y_Yamamoto1106', '2026-11-26'::date, true)
+VALUES ('yata-kazuhisa', 'やた　一久', 'やた　かずひさ', 31, 'https://1link.jp/kazuhisayata', 'https://x.com/kazuhisayata', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('wakaki-sanae', '若木　早苗', 'わかき　さなえ', 32, 'https://jcp-tachikawa.jp/hp/', 'https://x.com/wakakisanae', '2026-11-26'::date, true)
+VALUES ('yamamoto-michiyo', '山本　みちよ', 'やまもと　みちよ', 32, NULL, NULL, '2026-11-26'::date, false)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
-VALUES ('watanabe-chuji', 'わたなべ　忠司', 'わたなべ　ちゅうじ', 33, 'http://watanabe.chu.jp/', 'https://x.com/watanabe_chuji', '2026-11-26'::date, true)
+VALUES ('yamamoto-yosuke', '山本　洋輔', 'やまもと　ようすけ', 33, 'http://yamamoto-yosuke.com/', 'https://x.com/Y_Yamamoto1106', '2026-11-26'::date, true)
+ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
+INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
+VALUES ('wakaki-sanae', '若木　早苗', 'わかき　さなえ', 34, 'https://jcp-tachikawa.jp/hp/', 'https://x.com/wakakisanae', '2026-11-26'::date, true)
+ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
+INSERT INTO council_members (slug, name, name_kana, sort_order, homepage_url, x_url, links_checked_at, is_current)
+VALUES ('watanabe-chuji', 'わたなべ　忠司', 'わたなべ　ちゅうじ', 35, 'http://watanabe.chu.jp/', 'https://x.com/watanabe_chuji', '2026-11-26'::date, true)
 ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, name_kana = EXCLUDED.name_kana, sort_order = EXCLUDED.sort_order, homepage_url = EXCLUDED.homepage_url, x_url = EXCLUDED.x_url, links_checked_at = EXCLUDED.links_checked_at, is_current = EXCLUDED.is_current;
 
 -- 任期と議席
@@ -451,6 +461,12 @@ VALUES ((SELECT id FROM council_members WHERE slug = 'ishitobi-kaori'), (SELECT 
 ON CONFLICT (member_id, faction_id, start_date) DO UPDATE SET end_date = EXCLUDED.end_date, source_url = EXCLUDED.source_url;
 INSERT INTO council_member_factions (member_id, faction_id, start_date, end_date, source_url)
 VALUES ((SELECT id FROM council_members WHERE slug = 'ishitobi-kaori'), (SELECT id FROM factions WHERE name = '立川の未来'), '2026-05-07'::date, '2026-07-13'::date, 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/027/892/343-8.pdf')
+ON CONFLICT (member_id, faction_id, start_date) DO UPDATE SET end_date = EXCLUDED.end_date, source_url = EXCLUDED.source_url;
+INSERT INTO council_member_factions (member_id, faction_id, start_date, end_date, source_url)
+VALUES ((SELECT id FROM council_members WHERE slug = 'matsumoto-akihiro'), (SELECT id FROM factions WHERE name = 'たちかわ自民党・安進会'), '2024-11-29'::date, '2025-03-24'::date, 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/024/380/07-338-8.pdf')
+ON CONFLICT (member_id, faction_id, start_date) DO UPDATE SET end_date = EXCLUDED.end_date, source_url = EXCLUDED.source_url;
+INSERT INTO council_member_factions (member_id, faction_id, start_date, end_date, source_url)
+VALUES ((SELECT id FROM council_members WHERE slug = 'sato-yuki'), (SELECT id FROM factions WHERE name = '日本維新の会'), '2024-11-29'::date, '2024-12-23'::date, 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/023/564/shigikaidayori337_8.pdf')
 ON CONFLICT (member_id, faction_id, start_date) DO UPDATE SET end_date = EXCLUDED.end_date, source_url = EXCLUDED.source_url;
 
 -- 議長・副議長

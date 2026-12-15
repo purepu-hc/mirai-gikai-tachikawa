@@ -48,7 +48,8 @@
       ],
       "absent": [
         "立川の未来"
-      ]
+      ],
+      "result": "認定"
     },
     {
       "billNumber": "令和8年陳情第11号",
@@ -60,7 +61,8 @@
       ],
       "absent": [
         "立川の未来"
-      ]
+      ],
+      "result": "採択"
     }
   ],
   "unanimous": {
@@ -77,5 +79,122 @@
   ],
   "unanimousExcluded": [
     "立川の未来"
-  ]
+  ],
+  "roster": {
+    "chair": "kihara-hiroshi",
+    "columns": [
+      {
+        "member": "ito-yukihide",
+        "faction": "公明党"
+      },
+      {
+        "member": "fukushima-masami",
+        "faction": "公明党"
+      },
+      {
+        "member": "kadokura-masako",
+        "faction": "公明党"
+      },
+      {
+        "member": "oosawa-junichi",
+        "faction": "公明党"
+      },
+      {
+        "member": "se-nobuhiro",
+        "faction": "公明党"
+      },
+      {
+        "member": "nakai-akiko",
+        "faction": "公明党"
+      },
+      {
+        "member": "kihara-hiroshi",
+        "faction": "自民党安進会・維新の会"
+      },
+      {
+        "member": "toyama-taro",
+        "faction": "自民党安進会・維新の会"
+      },
+      {
+        "member": "eguchi-genki",
+        "faction": "自民党安進会・維新の会"
+      },
+      {
+        "member": "takahata-nami",
+        "faction": "自民党安進会・維新の会"
+      },
+      {
+        "member": "gondo-yoshitsugu",
+        "faction": "自民党安進会・維新の会"
+      },
+      {
+        "member": "inahashi-yumiko",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "watanabe-chuji",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "yamamoto-yosuke",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "abe-misa",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "hara-yuki",
+        "faction": "立憲ネット緑たちかわ"
+      },
+      {
+        "member": "asakawa-shuichi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "wakaki-sanae",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nakamachi-satoshi",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "nagamoto-kyoko",
+        "faction": "日本共産党"
+      },
+      {
+        "member": "sasaki-takamasa",
+        "faction": "立川けやき会"
+      },
+      {
+        "member": "yata-kazuhisa",
+        "faction": "立川けやき会"
+      },
+      {
+        "member": "hiyama-shogo",
+        "faction": "立川けやき会"
+      },
+      {
+        "member": "nakayama-hitomi",
+        "faction": "たちかわ自由民主党 参政党"
+      },
+      {
+        "member": "uebayashi-takaya",
+        "faction": "たちかわ自由民主党 参政党"
+      },
+      {
+        "member": "ichinose-yoko",
+        "faction": "たちかわ自由民主党 参政党"
+      },
+      {
+        "member": "ishitobi-kaori",
+        "faction": "立川の未来"
+      },
+      {
+        "member": "tomita-itaru",
+        "faction": "日本保守党"
+      }
+    ]
+  }
 }

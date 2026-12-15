@@ -9,6 +9,10 @@
  * - 改選前（2022年7月14日〜2026年7月13日の任期）の議席: 令和8年第1回定例会 2月18日の会議録（出席議員）
  * - 改選前の会派: 市議会だより第342号・第343号 8面「各議案等に対する賛否」の会派欄
  * - 改選前の議員の読み: 運営者が確認（2026-11-27）
+ * - 任期の途中で議員でなくなった2人（第337・338号の議員名欄にいる）:
+ *   さとう ゆき（令和7年2月に逝去。令和7年第1回定例会の追悼決議 giingian1.pdf）、
+ *   松本 あきひろ（第339号から議員名欄にいない）。読みは運営側で付けた（2026-12-12、運営者の確認待ち）。
+ *   会派の期間は、議員名欄で確認できた会期（令和6年第4回定例会〜）
  * - 本人のHP・X: Project資料「議員の公開X・HP一覧」（2026-11-26調査。本人のものだけ）
  * - 議長・副議長: 市議会「歴代議長」「歴代副議長」（2026年7月23日更新）
  *
@@ -24,6 +28,10 @@ export const FACTION_PAGE_URL =
   "https://www.city.tachikawa.lg.jp/shigikai/shokai/1021861.html";
 const DAYORI_342_URL =
   "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/027/149/342-8.pdf";
+const DAYORI_337_URL =
+  "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/023/564/shigikaidayori337_8.pdf";
+const DAYORI_338_URL =
+  "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/024/380/07-338-8.pdf";
 const DAYORI_343_URL =
   "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/027/892/343-8.pdf";
 const GICHO_URL =
@@ -90,6 +98,7 @@ export const MEMBERS: MemberDef[] = [
   { slug: "kumekawa-toshio", name: "粂川　敏男", nameKana: "くめかわ　としお", homepageUrl: null, xUrl: null, isCurrent: false },
   { slug: "gondo-yoshitsugu", name: "権藤　よしつぐ", nameKana: "ごんどう　よしつぐ", homepageUrl: "https://gondou.net/", xUrl: "https://x.com/gondoyoshitsugu", isCurrent: true },
   { slug: "sasaki-takamasa", name: "佐々木　たかまさ", nameKana: "ささき　たかまさ", homepageUrl: "https://sasataka.com/", xUrl: "https://x.com/sasaki_takamasa", isCurrent: true },
+  { slug: "sato-yuki", name: "さとう　ゆき", nameKana: "さとう　ゆき", homepageUrl: null, xUrl: null, isCurrent: false },
   { slug: "se-nobuhiro", name: "瀬　順弘", nameKana: "せ　のぶひろ", homepageUrl: "http://www.komei.or.jp/km/tachikawa-se-nobuhiro/", xUrl: "https://x.com/se_nobu", isCurrent: true },
   { slug: "takaguchi-yasuhiko", name: "高口　靖彦", nameKana: "たかぐち　やすひこ", homepageUrl: null, xUrl: null, isCurrent: false },
   { slug: "takahata-nami", name: "髙畠　奈美", nameKana: "たかはた　なみ", homepageUrl: "https://takahata-nami.net/", xUrl: "https://x.com/takahatanami", isCurrent: true },
@@ -102,6 +111,7 @@ export const MEMBERS: MemberDef[] = [
   { slug: "hara-yuki", name: "原　ゆき", nameKana: "はら　ゆき", homepageUrl: "https://harayuki.com/", xUrl: "https://x.com/yukiharappa", isCurrent: true },
   { slug: "hiyama-shogo", name: "ひやま　昇吾", nameKana: "ひやま　しょうご", homepageUrl: "https://s-hiyama.com/", xUrl: "https://x.com/shtachikawa06", isCurrent: true },
   { slug: "fukushima-masami", name: "福島　正美", nameKana: "ふくしま　まさみ", homepageUrl: "https://www.komei.or.jp/km/tachikawa-fukushima-masami/", xUrl: "https://x.com/mamfunks1960", isCurrent: true },
+  { slug: "matsumoto-akihiro", name: "松本　あきひろ", nameKana: "まつもと　あきひろ", homepageUrl: null, xUrl: null, isCurrent: false },
   { slug: "yata-kazuhisa", name: "やた　一久", nameKana: "やた　かずひさ", homepageUrl: "https://1link.jp/kazuhisayata", xUrl: "https://x.com/kazuhisayata", isCurrent: true },
   { slug: "yamamoto-michiyo", name: "山本　みちよ", nameKana: "やまもと　みちよ", homepageUrl: null, xUrl: null, isCurrent: false },
   { slug: "yamamoto-yosuke", name: "山本　洋輔", nameKana: "やまもと　ようすけ", homepageUrl: "http://yamamoto-yosuke.com/", xUrl: "https://x.com/Y_Yamamoto1106", isCurrent: true },
@@ -220,6 +230,9 @@ export const MEMBER_FACTIONS: MemberFactionDef[] = [
   { slug: "watanabe-chuji", faction: "立憲ネット緑たちかわ", startDate: "2026-02-18", endDate: TERM_2022.end, sourceUrl: DAYORI_342_URL },
   { slug: "ishitobi-kaori", faction: "都民ファーストの会立川市議会", startDate: "2026-02-18", endDate: "2026-03-24", sourceUrl: DAYORI_342_URL },
   { slug: "ishitobi-kaori", faction: "立川の未来", startDate: "2026-05-07", endDate: TERM_2022.end, sourceUrl: DAYORI_343_URL },
+  // 任期の途中で議員でなくなった人（任期の終わりの日は市の資料で確認できていないため、任期は登録しない）
+  { slug: "matsumoto-akihiro", faction: "たちかわ自民党・安進会", startDate: "2024-11-29", endDate: "2025-03-24", sourceUrl: DAYORI_338_URL },
+  { slug: "sato-yuki", faction: "日本維新の会", startDate: "2024-11-29", endDate: "2024-12-23", sourceUrl: DAYORI_337_URL },
   // 江口議員は改選前、賛否表の会派名の欄が空白（会派を構成しない議員）のため登録しない
 ];
 

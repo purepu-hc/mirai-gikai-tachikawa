@@ -83,3 +83,26 @@ export async function findElectionBlackouts() {
   }
   return data;
 }
+
+/** 議員の本会議での表決（採決・議案・会期・会派つき） */
+export async function findVotesByMember(memberId: string) {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("member_votes")
+    .select(
+      `option, basis,
+       factions ( name ),
+       vote_events!inner (
+         is_unanimous, result, source_title, source_url, body, motion_type,
+         bills ( id, bill_number, name, publish_status ),
+         council_sessions ( name, start_date )
+       )`
+    )
+    .eq("member_id", memberId)
+    .eq("vote_events.body", "plenary");
+
+  if (error) {
+    throw new Error(`Failed to fetch member votes: ${error.message}`);
+  }
+  return data;
+}
