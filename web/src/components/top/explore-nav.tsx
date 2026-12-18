@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
 
 interface ExploreNavProps {
@@ -29,7 +28,7 @@ interface ExploreNavItem {
 
 /**
  * トップページの「さがし方」タイル
- * 議案一覧・委員会・請願陳情への入口と、市議会サイトの議員名簿へのリンクを並べる。
+ * 議案一覧・委員会・請願陳情・予算・過去の定例会・議員への入口を並べる。
  */
 export function ExploreNav({ activeSessionSlug }: ExploreNavProps) {
   const items: ExploreNavItem[] = [
@@ -68,11 +67,10 @@ export function ExploreNav({ activeSessionSlug }: ExploreNavProps) {
       Icon: Archive,
     },
     {
-      href: siteConfig.councilMembersUrl,
-      label: "議員名簿",
-      description: "議員と会派を市議会のサイトで見る",
+      href: routes.members(),
+      label: "議員からさがす",
+      description: "議員ごとの掲げたテーマ・一般質問・賛否を見る",
       Icon: Users,
-      external: true,
     },
   ];
 
