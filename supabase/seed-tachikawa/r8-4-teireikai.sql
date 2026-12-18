@@ -1,6 +1,6 @@
 -- 生成元: packages/tachikawa-ingest（AI不使用）
 -- 出典: https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html
--- 対象: 令和8年第4回定例会（議案 31 件、請願・陳情 0 件）
+-- 対象: 令和8年第4回定例会（議案 37 件、請願・陳情 0 件）
 BEGIN;
 
 -- 会期
@@ -892,6 +892,168 @@ SELECT id, 'hard', '立川市一般職職員特殊勤務手当支給条例の一
 - 審議の状況：令和8年12月7日、可決
 - 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian147.pdf
 - 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第147号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第148号', 'bill', '令和8年度立川市一般会計補正予算（第6号）', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-giann148.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '令和8年度立川市一般会計補正予算（第6号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第148号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-giann148.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第148号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '令和8年度立川市一般会計補正予算（第6号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第148号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-giann148.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第148号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第149号', 'bill', '令和8年度立川市特別会計競輪事業補正予算（第2号）', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian149.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '令和8年度立川市特別会計競輪事業補正予算（第2号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第149号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian149.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第149号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '令和8年度立川市特別会計競輪事業補正予算（第2号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第149号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian149.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第149号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第150号', 'bill', '令和8年度立川市特別会計駐車場事業補正予算（第1号）', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian150.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '令和8年度立川市特別会計駐車場事業補正予算（第1号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第150号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian150.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第150号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '令和8年度立川市特別会計駐車場事業補正予算（第1号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第150号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian150.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第150号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第151号', 'bill', '令和8年度立川市特別会計介護保険事業補正予算（第2号）', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian151.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '令和8年度立川市特別会計介護保険事業補正予算（第2号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第151号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian151.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第151号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '令和8年度立川市特別会計介護保険事業補正予算（第2号）', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第151号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian151.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第151号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第152号', 'bill', '立川市新学校給食共同調理場（仮称）整備運営事業変更契約', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian152.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '立川市新学校給食共同調理場（仮称）整備運営事業変更契約', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第152号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian152.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第152号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '立川市新学校給食共同調理場（仮称）整備運営事業変更契約', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第152号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian152.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第152号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bills (bill_number, bill_type, name, status, status_note, pdf_url, committee_id, council_session_id, publish_status)
+VALUES ('令和8年議案第153号', 'bill', '立川市非常勤職員給与等支給条例の一部を改正する条例', 'submitted', '提出', 'https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian153.pdf', NULL, (SELECT id FROM council_sessions WHERE slug = 'r8-4-teireikai'), 'published')
+ON CONFLICT (bill_number) WHERE bill_number != '' DO UPDATE SET bill_type = EXCLUDED.bill_type, name = EXCLUDED.name, status = EXCLUDED.status, status_note = EXCLUDED.status_note, pdf_url = EXCLUDED.pdf_url, committee_id = EXCLUDED.committee_id, council_session_id = EXCLUDED.council_session_id;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'normal', '立川市非常勤職員給与等支給条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第153号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian153.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第153号'
+ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
+INSERT INTO bill_contents (bill_id, difficulty_level, title, summary, content)
+SELECT id, 'hard', '立川市非常勤職員給与等支給条例の一部を改正する条例', 'やさしい解説は準備中です。', '## この議案について
+
+やさしい解説は準備中です。まずは公式の情報をご覧ください。
+
+- 会期：令和8年第4回定例会
+- 番号：議案第153号
+- 区分：市長提出議案
+- 審議の状況：提出
+- 議案書（PDF）：https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/028/762/r8-gian153.pdf
+- 出典：https://www.city.tachikawa.lg.jp/shigikai/katsudo/1007184/1026374/1026378/1028762.html' FROM bills WHERE bill_number = '令和8年議案第153号'
 ON CONFLICT (bill_id, difficulty_level) DO NOTHING;
 
 COMMIT;
